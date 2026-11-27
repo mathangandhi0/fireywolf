@@ -1,0 +1,77 @@
+@import url("resource:///org/gnome/shell/theme/gnome-shell.css");
+
+/* Calendar, Quick Settings, Dash to Panel, and ArcMenu pop-ups */
+.popup-menu-content,
+.arcmenu-menu .popup-menu-content,
+.notification-banner {
+  background-color: #18181A;
+  border: 1px solid -st-accent-color;
+  border-radius: 14px;
+}
+
+/* Individual notification cards inside the Calendar / Message Tray */
+.message {
+  background-color: #18181A;
+  border: 1px solid -st-accent-color;
+  border-radius: 12px;
+}
+
+/* Dash to Panel taskbar (bottom-docked) */
+#panel.dashtopanelMainPanel {
+  background-color: #18181A;
+  border-top: 1px solid -st-accent-color;
+}
+
+/* Dash to Panel app icons & panel buttons - prevent layout shift */
+#panel.dashtopanelMainPanel .app-well-app .overview-icon,
+#panel.dashtopanelMainPanel .panel-button {
+  border: 1px solid transparent;
+  border-radius: 10px;
+  box-shadow: none;
+}
+
+/* Remove Adwaita inner grey pill on the Date/Time clock */
+#panel.dashtopanelMainPanel .panel-button.clock-display .clock,
+#panel.dashtopanelMainPanel .panel-button.clock-display:hover .clock,
+#panel.dashtopanelMainPanel .panel-button.clock-display:active .clock,
+#panel.dashtopanelMainPanel .panel-button.clock-display:checked .clock {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Dash to Panel hover / active states (matches ArcMenu) */
+#panel.dashtopanelMainPanel .app-well-app:hover .overview-icon,
+#panel.dashtopanelMainPanel .app-well-app:focus .overview-icon,
+#panel.dashtopanelMainPanel .panel-button:hover,
+#panel.dashtopanelMainPanel .panel-button:active,
+#panel.dashtopanelMainPanel .panel-button:checked,
+#panel.dashtopanelMainPanel .panel-button.clock-display:hover,
+#panel.dashtopanelMainPanel .panel-button.clock-display:active,
+#panel.dashtopanelMainPanel .panel-button.clock-display:checked {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* ArcMenu icon tiles & buttons - prevent layout shift on hover */
+.arcmenu-menu .popup-menu-item,
+.arcmenu-menu .arcmenu-button {
+  border: 1px solid transparent;
+  border-radius: 12px;
+}
+
+/* ArcMenu hover / keyboard-focus state */
+.arcmenu-menu .popup-menu-item:hover,
+.arcmenu-menu .popup-menu-item:focus,
+.arcmenu-menu .popup-menu-item.selected,
+.arcmenu-menu .arcmenu-button:hover,
+.arcmenu-menu .arcmenu-button:focus {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Password / Authentication prompts and system modal dialogs */
+.modal-dialog {
+  background-color: #18181A;
+  border: 1px solid -st-accent-color;
+  border-radius: 14px;
+}

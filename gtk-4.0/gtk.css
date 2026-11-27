@@ -1,0 +1,45 @@
+/* Override Libadwaita's default dialog background color */
+@define-color dialog_bg_color #18181A;
+
+/* All GTK 4 / Libadwaita popovers, context menus, and dropdowns */
+popover > contents {
+  background-color: #18181A;
+  border: 1px solid @accent_bg_color;
+  border-radius: 12px;
+}
+
+/* Match the small triangular pointer arrow on popovers */
+popover > arrow {
+  background-color: #18181A;
+  border: 1px solid @accent_bg_color;
+}
+
+/* Clean transparent hover for menus and dropdown list items */
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected,
+popover listview > row:hover,
+popover listview > row:selected {
+  background-color: transparent;
+  color: @accent_bg_color;
+}
+
+/* Libadwaita floating dialogs (About Files, About Text Editor, Preferences, Alerts) */
+floating-sheet > sheet,
+bottom-sheet > sheet,
+window.dialog {
+  background-color: #18181A;
+  border: 1px solid @accent_bg_color;
+  border-radius: 14px;
+}
+
+/* Firefox-style horizontal gradient for GTK 4 / Libadwaita headerbars */
+headerbar {
+  background-image: linear-gradient(90deg, #262038 0%, #2B2538 35%, #3A252B 75%, #442624 100%);
+  background-color: transparent;
+}
+
+/* Subtle solid #18181A when the window is unfocused */
+headerbar:backdrop {
+  background-image: none;
+  background-color: #18181A;
+}
