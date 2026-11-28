@@ -1,0 +1,33 @@
+/* FireyWolf GTK 3 Theme */
+
+/* Dark #18181A popovers and menus with 1px dynamic accent border */
+popover,
+popover.background,
+menu,
+.csd menu,
+.menu,
+.context-menu {
+  background-color: #18181A;
+  border: 1px solid @accent_bg_color;
+  border-radius: 10px;
+}
+
+/* Firefox-style horizontal gradient for GTK 3 headerbars and GIMP menubar */
+headerbar,
+.titlebar:not(headerbar),
+window.gimp-window headerbar,
+window.gimp-window .titlebar:not(headerbar),
+window.gimp-window menubar,
+menubar {
+  background-image: linear-gradient(90deg, #262038 0%, #2B2538 35%, #3A252B 75%, #442624 100%);
+  background-color: transparent;
+}
+
+/* Subtle solid #18181A when the window is unfocused */
+headerbar:backdrop,
+.titlebar:not(headerbar):backdrop,
+window.gimp-window headerbar:backdrop,
+window.gimp-window .titlebar:not(headerbar):backdrop {
+  background-image: none;
+  background-color: #18181A;
+}
