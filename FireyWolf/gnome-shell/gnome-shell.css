@@ -5,28 +5,28 @@
 .arcmenu-menu .popup-menu-content,
 .notification-banner {
   background-color: #18181A;
-  border: 1px solid -st-accent-color;
+  border: 3px solid -st-accent-color;
   border-radius: 14px;
 }
 
 /* Individual notification cards inside the Calendar / Message Tray */
 .message {
   background-color: #18181A;
-  border: 1px solid -st-accent-color;
-  border-radius: 12px;
+  border: 3px solid -st-accent-color;
+  border-radius: 14px;
 }
 
 /* Dash to Panel taskbar (bottom-docked) */
 #panel.dashtopanelMainPanel {
   background-color: #18181A;
-  border-top: 1px solid -st-accent-color;
+  border-top: 3px solid -st-accent-color;
 }
 
 /* Dash to Panel app icons & panel buttons - prevent layout shift */
 #panel.dashtopanelMainPanel .app-well-app .overview-icon,
 #panel.dashtopanelMainPanel .panel-button {
-  border: 1px solid transparent;
-  border-radius: 10px;
+  border: 3px solid transparent;
+  border-radius: 14px;
   box-shadow: none;
 }
 
@@ -55,8 +55,8 @@
 /* ArcMenu icon tiles & buttons - prevent layout shift on hover */
 .arcmenu-menu .popup-menu-item,
 .arcmenu-menu .arcmenu-button {
-  border: 1px solid transparent;
-  border-radius: 12px;
+  border: 3px solid transparent;
+  border-radius: 14px;
 }
 
 /* ArcMenu hover / keyboard-focus state */
@@ -72,6 +72,6 @@
 /* Password / Authentication prompts and system modal dialogs */
 .modal-dialog {
   background-color: #18181A;
-  border: 1px solid -st-accent-color;
+  border: 3px solid -st-accent-color;
   border-radius: 14px;
 }

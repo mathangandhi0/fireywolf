@@ -1,15 +1,21 @@
 #!/usr/bin/env bash
-set -eu
+set -euo pipefail
 
 rm -rf "$HOME/.local/share/themes/FireyWolf"
+rm -rf "$HOME/.local/share/fireywolf"
+rm -f "$HOME/.local/bin/fireywolf-configurator"
+rm -f "$HOME/.local/share/applications/io.github.mathangandhi0.FireyWolfConfigurator.desktop"
 
-gtk_css="$HOME/.config/gtk-4.0/gtk.css"
-if [ -f "$gtk_css.bak" ]; then
-  mv -f "$gtk_css.bak" "$gtk_css"
-  printf 'Restored GTK CSS from %s\n' "$gtk_css.bak"
-else
-  rm -f "$gtk_css"
-  printf 'Removed %s (no backup was found).\n' "$gtk_css"
+for css_file in "$HOME/.config/gtk-3.0/gtk.css" "$HOME/.config/gtk-4.0/gtk.css"; do
+  if [[ -f "${css_file}.bak" ]]; then
+    mv "${css_file}.bak" "$css_file"
+  else
+    rm -f "$css_file"
+  fi
+done
+
+if command -v update-desktop-database >/dev/null 2>&1; then
+  update-desktop-database "$HOME/.local/share/applications" || true
 fi
 
-printf 'In GNOME Tweaks, switch Shell and Legacy Applications back to Default.\n'
+echo "FireyWolf uninstalled. Switch back to the Default theme in GNOME Tweaks."

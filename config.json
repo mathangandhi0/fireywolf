@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "preset": "fireywolf-default",
+  "borders": {
+    "width_px": 3,
+    "radius_px": 14,
+    "color_mode": "accent",
+    "custom_color": "#7C5CFF",
+    "sync_p7_borders": true,
+    "p7_margin_px": -3
+  },
+  "surfaces": {
+    "base_bg": "#18181A",
+    "backdrop_mode": "solid-base"
+  },
+  "headerbar": {
+    "mode": "firefox-gradient",
+    "gradient_stops": [
+      { "pos": "0%", "color": "#262038" },
+      { "pos": "35%", "color": "#2B2538" },
+      { "pos": "75%", "color": "#3A252B" },
+      { "pos": "100%", "color": "#442624" }
+    ],
+    "solid_color": "#18181A",
+    "apply_to_menubar": true
+  },
+  "app_overrides": {
+    "gimp_gradient": true,
+    "restart_nautilus_on_apply": true,
+    "qt_qss": true
+  }
+}

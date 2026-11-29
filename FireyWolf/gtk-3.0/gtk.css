@@ -1,6 +1,13 @@
-/* FireyWolf GTK 3 Theme */
+/* FireyWolf GTK 3 Theme — static base; generated CSS may override */
 
-/* Dark #18181A popovers and menus with 1px dynamic accent border */
+/* Solid dark window surface — prevents transparent window regression in
+   GIMP, qBittorrent, Variety, and other GTK 3 / Qt-bridged apps. */
+window,
+window.background {
+  background-color: #18181A;
+}
+
+/* Dark #18181A popovers and menus with configured accent border */
 popover,
 popover.background,
 menu,
@@ -8,19 +15,26 @@ menu,
 .menu,
 .context-menu {
   background-color: #18181A;
-  border: 1px solid @accent_bg_color;
-  border-radius: 10px;
+  border: 3px solid @accent_bg_color;
+  border-radius: 14px;
 }
 
-/* Firefox-style horizontal gradient for GTK 3 headerbars and GIMP menubar */
+/* Firefox-style horizontal gradient for GTK 3 headerbars.
+   border-radius rounds only the top two corners so the gradient fills the
+   arc without square bleed. background-color is an explicit solid fallback. */
 headerbar,
 .titlebar:not(headerbar),
-window.gimp-window headerbar,
-window.gimp-window .titlebar:not(headerbar),
-window.gimp-window menubar,
 menubar {
   background-image: linear-gradient(90deg, #262038 0%, #2B2538 35%, #3A252B 75%, #442624 100%);
-  background-color: transparent;
+  background-color: #18181A;
+}
+
+/* Scoped GIMP rules — only window.gimp-window children, never bare menubar */
+window.gimp-window headerbar,
+window.gimp-window .titlebar:not(headerbar),
+window.gimp-window menubar {
+  background-image: linear-gradient(90deg, #262038 0%, #2B2538 35%, #3A252B 75%, #442624 100%);
+  background-color: #18181A;
 }
 
 /* Subtle solid #18181A when the window is unfocused */

@@ -1,17 +1,26 @@
+/* FireyWolf GTK 4 / Libadwaita static base — generated CSS may override */
+
 /* Override Libadwaita's default dialog background color */
 @define-color dialog_bg_color #18181A;
+
+/* Solid dark window surface — scoped to window so popover.background
+   does not paint a dark square outside rounded popover > contents. */
+window,
+window.background {
+  background-color: #18181A;
+}
 
 /* All GTK 4 / Libadwaita popovers, context menus, and dropdowns */
 popover > contents {
   background-color: #18181A;
-  border: 1px solid @accent_bg_color;
-  border-radius: 12px;
+  border: 3px solid @accent_bg_color;
+  border-radius: 14px;
 }
 
 /* Match the small triangular pointer arrow on popovers */
 popover > arrow {
   background-color: #18181A;
-  border: 1px solid @accent_bg_color;
+  border: 3px solid @accent_bg_color;
 }
 
 /* Clean transparent hover for menus and dropdown list items */
@@ -28,14 +37,17 @@ floating-sheet > sheet,
 bottom-sheet > sheet,
 window.dialog {
   background-color: #18181A;
-  border: 1px solid @accent_bg_color;
+  border: 3px solid @accent_bg_color;
   border-radius: 14px;
+  overflow: hidden;
 }
 
-/* Firefox-style horizontal gradient for GTK 4 / Libadwaita headerbars */
-headerbar {
+/* Firefox-style horizontal gradient for GTK 4 / Libadwaita headerbars.
+   background-color is a solid fallback. Window corners remain undisturbed. */
+headerbar,
+windowhandle > headerbar {
   background-image: linear-gradient(90deg, #262038 0%, #2B2538 35%, #3A252B 75%, #442624 100%);
-  background-color: transparent;
+  background-color: #18181A;
 }
 
 /* Subtle solid #18181A when the window is unfocused */
