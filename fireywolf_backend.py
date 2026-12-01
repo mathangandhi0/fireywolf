@@ -34,6 +34,7 @@ class BordersConfig:
 class SurfacesConfig:
     base_bg: str = "#18181A"
     backdrop_mode: str = "solid-base"  # "solid-base" | "dimmed-gradient"
+    sidebar_accent_tint: bool = False
 
 
 @dataclass
@@ -82,6 +83,7 @@ class FireyWolfConfig:
             "surfaces": {
                 "base_bg": self.surfaces.base_bg,
                 "backdrop_mode": self.surfaces.backdrop_mode,
+                "sidebar_accent_tint": self.surfaces.sidebar_accent_tint,
             },
             "headerbar": {
                 "mode": self.headerbar.mode,
@@ -120,6 +122,7 @@ class FireyWolfConfig:
         cfg.surfaces.backdrop_mode = (
             backdrop_mode if backdrop_mode in {"solid-base", "dimmed-gradient"} else "solid-base"
         )
+        cfg.surfaces.sidebar_accent_tint = bool(surfaces.get("sidebar_accent_tint", False))
 
         headerbar = data.get("headerbar", {})
         hb_mode = str(headerbar.get("mode", "firefox-gradient"))
@@ -255,13 +258,13 @@ class FireyWolfManager:
             color = _validate_hex(config.headerbar.solid_color, fallback_bg)
             return f"background-image: none;\n  background-color: {color};"
         if mode == "accent-tint":
-            tint = (
+            tint_color = (
                 config.borders.custom_color
                 if config.borders.color_mode == "custom"
-                else fallback_bg
+                else "@accent_bg_color"
             )
             return (
-                f"background-image: linear-gradient(90deg, {fallback_bg} 0%, {tint} 100%);\n"
+                f"background-image: linear-gradient(90deg, {fallback_bg} 0%, alpha({tint_color}, 0.30) 100%);\n"
                 f"  background-color: {fallback_bg};"
             )
         stops_str = ", ".join(
@@ -272,11 +275,40 @@ class FireyWolfManager:
             f"  background-color: {fallback_bg};"
         )
 
+    def _sidebar_tint_css(self, config: FireyWolfConfig) -> str:
+        if not config.surfaces.sidebar_accent_tint:
+            return ""
+        base_bg = config.surfaces.base_bg
+        tint_color = (
+            config.borders.custom_color
+            if config.borders.color_mode == "custom"
+            else "@accent_bg_color"
+        )
+        return (
+            "/* Left sidebar accent tint (Nautilus, Settings, Tweaks) */\n"
+            ".sidebar-pane,\n"
+            "placessidebar {\n"
+            f"  background-image: linear-gradient(180deg, alpha({tint_color}, 0.22) 0%, alpha({tint_color}, 0.08) 100%);\n"
+            f"  background-color: {base_bg};\n"
+            "}\n\n"
+            ".sidebar-pane .navigation-sidebar,\n"
+            ".sidebar-pane list.navigation-sidebar,\n"
+            "placessidebar > viewport > list {\n"
+            "  background: none;\n"
+            "}\n\n"
+            ".sidebar-pane:backdrop,\n"
+            "placessidebar:backdrop {\n"
+            "  background-image: none;\n"
+            f"  background-color: {base_bg};\n"
+            "}\n\n"
+        )
+
     def render_gtk3_css(self, config: FireyWolfConfig) -> str:
         base_bg = config.surfaces.base_bg
         radius = config.borders.radius_px
         border_rule = self._gtk_border_expr(config, "@accent_bg_color")
         hb_active = self._headerbar_background_css(config)
+        sidebar_block = self._sidebar_tint_css(config)
 
         # Build headerbar/menubar selectors — keep GIMP rules scoped to
         # window.gimp-window so they never bleed onto qBittorrent / Variety.
@@ -301,6 +333,7 @@ class FireyWolfManager:
             "window.background {\n"
             f"  background-color: {base_bg};\n"
             "}\n\n"
+            f"{sidebar_block}"
             "popover,\n"
             "popover.background,\n"
             "menu,\n"
@@ -325,6 +358,8 @@ class FireyWolfManager:
         radius = config.borders.radius_px
         border_rule = self._gtk_border_expr(config, "@accent_bg_color")
         hb_active = self._headerbar_background_css(config)
+        sidebar_block = self._sidebar_tint_css(config)
+        sidebar_block = self._sidebar_tint_css(config)
         dialog_overflow_line = "  overflow: hidden;\n" if radius > 0 else ""
 
         return (
@@ -335,6 +370,7 @@ class FireyWolfManager:
             "window.background {\n"
             f"  background-color: {base_bg};\n"
             "}\n\n"
+            f"{sidebar_block}"
             "popover > contents,\n"
             "popover.background > contents {\n"
             f"  background-color: {base_bg};\n"
@@ -465,12 +501,12 @@ class FireyWolfManager:
         if mode == "solid-base":
             return _validate_hex(config.headerbar.solid_color, fallback_bg)
         if mode == "accent-tint":
-            tint = (
-                config.borders.custom_color
-                if config.borders.color_mode == "custom"
-                else fallback_bg
-            )
-            return f"qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {fallback_bg}, stop:1 {tint})"
+            tint = config.borders.custom_color
+            # Blend 30% of tint color with base_bg for QSS (no @accent_bg_color in Qt)
+            r1, g1, b1 = int(fallback_bg[1:3], 16), int(fallback_bg[3:5], 16), int(fallback_bg[5:7], 16)
+            r2, g2, b2 = int(tint[1:3], 16), int(tint[3:5], 16), int(tint[5:7], 16)
+            blended = f"#{round(r1 * 0.7 + r2 * 0.3):02X}{round(g1 * 0.7 + g2 * 0.3):02X}{round(b1 * 0.7 + b2 * 0.3):02X}"
+            return f"qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 {fallback_bg}, stop:1 {blended})"
 
         stops: list[str] = []
         for stop in config.headerbar.gradient_stops:

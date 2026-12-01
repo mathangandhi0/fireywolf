@@ -382,6 +382,47 @@ def test_qt6_qss_generation_and_sync() -> None:
         assert_true(isinstance(ok, bool) and len(msg) > 0, f"build_qbtheme returned status: {msg}")
 
 
+def test_accent_tint_headerbar() -> None:
+    print("\n[Issue 9] Headerbar Accent Tint works in both accent and custom color modes")
+    mgr = _make_bare_mgr()
+    cfg_accent = FireyWolfConfig.from_dict({
+        "borders": {"color_mode": "accent"},
+        "headerbar": {"mode": "accent-tint"},
+    })
+    gtk4_accent = mgr.render_gtk4_css(cfg_accent)
+    assert_in("alpha(@accent_bg_color, 0.30)", gtk4_accent, "[accent-tint/accent] uses alpha(@accent_bg_color, 0.30)")
+
+    cfg_custom = FireyWolfConfig.from_dict({
+        "borders": {"color_mode": "custom", "custom_color": "#FF6600"},
+        "headerbar": {"mode": "accent-tint"},
+    })
+    gtk4_custom = mgr.render_gtk4_css(cfg_custom)
+    assert_in("alpha(#FF6600, 0.30)", gtk4_custom, "[accent-tint/custom] uses alpha(#FF6600, 0.30)")
+
+
+def test_sidebar_accent_tint() -> None:
+    print("\n[Issue 10] Sidebar Accent Tint option")
+    mgr = _make_bare_mgr()
+
+    cfg_off = FireyWolfConfig.from_dict({"surfaces": {"sidebar_accent_tint": False}})
+    assert_not_in(".sidebar-pane", mgr.render_gtk4_css(cfg_off), "[sidebar/off] .sidebar-pane omitted when disabled")
+
+    cfg_accent = FireyWolfConfig.from_dict({
+        "borders": {"color_mode": "accent"},
+        "surfaces": {"sidebar_accent_tint": True},
+    })
+    gtk4 = mgr.render_gtk4_css(cfg_accent)
+    assert_in(".sidebar-pane,", gtk4, "[sidebar/accent] .sidebar-pane rule emitted")
+    assert_in("alpha(@accent_bg_color, 0.22)", gtk4, "[sidebar/accent] uses @accent_bg_color tint")
+    assert_not_in("background-color: transparent", gtk4, "[sidebar/accent] no background-color: transparent")
+
+    cfg_custom = FireyWolfConfig.from_dict({
+        "borders": {"color_mode": "custom", "custom_color": "#00AAFF"},
+        "surfaces": {"sidebar_accent_tint": True},
+    })
+    assert_in("alpha(#00AAFF, 0.22)", mgr.render_gtk4_css(cfg_custom), "[sidebar/custom] uses custom color tint")
+
+
 # ===========================================================================
 # Run all
 # ===========================================================================
@@ -395,6 +436,8 @@ if __name__ == "__main__":
     test_p7_borders_sync_keys()
     test_popover_and_dialog_styling()
     test_qt6_qss_generation_and_sync()
+    test_accent_tint_headerbar()
+    test_sidebar_accent_tint()
 
     print(f"\n{'='*60}")
     if failures:

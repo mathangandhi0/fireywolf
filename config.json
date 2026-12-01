@@ -11,7 +11,8 @@
   },
   "surfaces": {
     "base_bg": "#18181A",
-    "backdrop_mode": "solid-base"
+    "backdrop_mode": "solid-base",
+    "sidebar_accent_tint": false
   },
   "headerbar": {
     "mode": "firefox-gradient",

@@ -193,6 +193,13 @@ class FireyWolfWindow(Adw.ApplicationWindow):
         self.apply_menubar_row.connect("notify::active", self._on_field_changed)
         surfaces_group.add(self.apply_menubar_row)
 
+        self.sidebar_tint_row = Adw.SwitchRow(
+            title="Sidebar Accent Tint",
+            subtitle="Apply subtle accent tint to left sidebars (Nautilus, Settings, Tweaks)",
+        )
+        self.sidebar_tint_row.connect("notify::active", self._on_field_changed)
+        surfaces_group.add(self.sidebar_tint_row)
+
         # --- Group 3: Application Tweaks ---
         apps_group = Adw.PreferencesGroup(
             title="Application Overrides",
@@ -266,6 +273,7 @@ class FireyWolfWindow(Adw.ApplicationWindow):
             )
             self.backdrop_mode_row.set_selected(bd_idx)
             self.apply_menubar_row.set_active(self.config.headerbar.apply_to_menubar)
+            self.sidebar_tint_row.set_active(self.config.surfaces.sidebar_accent_tint)
 
             self.gimp_gradient_row.set_active(self.config.app_overrides.gimp_gradient)
             self.restart_nautilus_row.set_active(
@@ -301,6 +309,7 @@ class FireyWolfWindow(Adw.ApplicationWindow):
         data["surfaces"] = {
             "base_bg": _rgba_to_hex(self.base_bg_btn.get_rgba()),
             "backdrop_mode": bd_mode,
+            "sidebar_accent_tint": self.sidebar_tint_row.get_active(),
         }
         data["headerbar"] = {
             "mode": hb_mode,
